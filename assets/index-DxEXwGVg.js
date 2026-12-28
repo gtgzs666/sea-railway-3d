@@ -118,8 +118,8 @@ vec3 blueHour(vec2 p,vec3 n,float bands,float rim,float stripe,float roof){
   float sparkle=giltStar(d,.59*r);
   float pulse=.926+.074*sin(1.46*uTime+id*13.);
   float sweepGold=mod(uTime,29.7)*13.6-2.;
-  float wave=1.-smoothstep(.15,2.14,abs(vCoach.z-sweepGold-.74*upper));
-  paint+=vec3(1.,.776,.273)*wave*(.87*star+.49*halo+.58*sparkle);
+  float starPulse=1.-smoothstep(.15,2.14,abs(vCoach.z-sweepGold-.74*upper));
+  paint+=vec3(1.,.776,.273)*starPulse*(.87*star+.49*halo+.58*sparkle);
   float night=1.-uDay;
   float a=clamp(star+.25*halo+.1*brush.x*halo,0.,1.)*(1.-stripe);
   paint=mix(paint,mix(gilt,vec3(1.,.967,.712),sparkle),a);
@@ -3263,8 +3263,8 @@ vec3 blueHour(vec2 p,vec3 n,float bands,float rim,float stripe,float roof){
   float sparkle=giltStar(d,.59*r);
   float pulse=.926+.074*sin(1.46*uTime+id*13.);
   float sweepGold=mod(uTime,29.7)*13.6-2.;
-  float wave=1.-smoothstep(.15,2.14,abs(vCoach.z-sweepGold-.74*upper));
-  paint+=vec3(1.,.776,.273)*wave*(.87*star+.49*halo+.58*sparkle);
+  float starPulse=1.-smoothstep(.15,2.14,abs(vCoach.z-sweepGold-.74*upper));
+  paint+=vec3(1.,.776,.273)*starPulse*(.87*star+.49*halo+.58*sparkle);
   float night=1.-uDay;
   float a=clamp(star+.25*halo+.1*brush.x*halo,0.,1.)*(1.-stripe);
   paint=mix(paint,mix(gilt,vec3(1.,.967,.712),sparkle),a);
